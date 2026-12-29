@@ -16,5 +16,6 @@
 // Import commands.js using ES2015 syntax:
 import './commands';
 
-// Alternatively you can use CommonJS syntax:
-// require('./commands')
+if (Cypress.expose('coverage') === true) {
+  require('@cypress/code-coverage/support');
+}

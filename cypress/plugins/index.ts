@@ -1,22 +1,43 @@
-/// <reference types="cypress" />
-// ***********************************************************
-// This example plugins/index.js can be used to load plugins
-//
-// You can change the location of this file or turn off loading
-// the plugins file with the 'pluginsFile' configuration option.
-//
-// You can read more here:
-// https://on.cypress.io/plugins-guide
-// ***********************************************************
+import { rmSync } from 'node:fs';
+import webpackPreprocessor from '@cypress/webpack-preprocessor';
 
-// This function is called when a project is opened or re-opened (e.g. due to
-// the project's config changing)
+module.exports = (
+  on: Cypress.PluginEvents,
+  config: Cypress.PluginConfigOptions,
+) => {
+  if (config.expose.coverage !== true) {
+    return config;
+  }
 
-/**
- * @type {Cypress.PluginConfig}
- */
-// eslint-disable-next-line no-unused-vars
-module.exports = (_on: Cypress.PluginEvents, _config: Cypress.PluginConfigOptions) => {
-  // `on` is used to hook into various events Cypress emits
-  // `config` is the resolved Cypress config
-}
+  // Start fresh once per run. The plugin then merges all headless specs.
+  rmSync('.nyc_output/out.json', { force: true });
+  config.expose.codeCoverage = { expectFrontendCoverageOnly: true };
+  // eslint-disable-next-line @typescript-eslint/no-var-requires -- Load only for coverage runs.
+  require('@cypress/code-coverage/task')(on, config);
+
+  // The helpers run in the spec frame, not in the static Ionic demo pages.
+  on(
+    'file:preprocessor',
+    webpackPreprocessor({
+      webpackOptions: {
+        mode: 'development',
+        resolve: { tsconfig: true, extensions: ['.ts', '...'] },
+        module: {
+          rules: [
+            {
+              test: /\.ts$/,
+              exclude: /node_modules/,
+              loader: 'babel-loader',
+              options: {
+                presets: ['@babel/preset-typescript'],
+                plugins: [['istanbul', { include: ['src/**/*.ts'] }]],
+              },
+            },
+          ],
+        },
+      },
+    }),
+  );
+
+  return config;
+};
