@@ -18,6 +18,7 @@ npm-debug.log*
 .tmp/
 .versions/
 coverage/
+.nyc_output/
 _test-reports/
 node_modules/
 tmp/

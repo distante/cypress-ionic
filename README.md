@@ -72,6 +72,17 @@ You can see the served host on `http://localhost:3999` with:
 - [html/index.html](/html/index.html) is the file with the supported components.
 - [html/assets/scripts.mjs](/html/assets/scripts.mjs) contains the Ionic initialization calls and some event listeners needed for testing.
 
+### E2E code coverage
+
+Run `npm run coverage` to start the demo server, run the Cypress specs headlessly
+and collect coverage for the TypeScript helpers in `src/`. The helpers are
+imported by the specs, so the demo pages and tests are excluded from the report.
+Regular test runs do not enable instrumentation.
+
+Open `coverage/index.html` for line-by-line results or use `coverage/lcov.info`
+with an LCOV viewer. Each run starts with fresh counters and checks that both
+component and selector helper functions were exercised.
+
 ## TODO.
 
 - Dev Guidelines

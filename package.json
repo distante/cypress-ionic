@@ -19,6 +19,8 @@
     "test": "cypress run",
     "test-ci": "cypress run --config video=false",
     "full-test": "start-server-and-test serve http://localhost:3999 test-ci",
+    "coverage": "start-server-and-test serve http://localhost:3999 \"cypress run --config video=false --expose coverage=true\"",
+    "postcoverage": "node --test scripts/coverage.test.mjs",
     "ci": "tsx --experimental-json-modules ./scripts/test.mjs",
     "build": "tsc --project tsconfig.json",
     "make-docs": "typedoc --cname cypress-ionic.saninnsalas.com",
@@ -31,6 +33,14 @@
     "release:prepatch": "release-it prepatch --verbose",
     "release:preminor": "release-it preminor --verbose",
     "release:premajor": "release-it premajor --verbose"
+  },
+  "nyc": {
+    "reporter": [
+      "text-summary",
+      "html",
+      "lcovonly",
+      "json"
+    ]
   },
   "repository": {
     "type": "git",
@@ -50,15 +60,22 @@
   "author": "Saninn Salas Diaz",
   "license": "ISC",
   "devDependencies": {
+    "@babel/core": "^7.29.21",
+    "@babel/preset-env": "^7.29.20",
+    "@babel/preset-typescript": "^7.29.17",
     "@commitlint/cli": "^20.5.0",
     "@commitlint/config-conventional": "^20.5.0",
     "@compodoc/live-server": "^1.2.3",
+    "@cypress/code-coverage": "^4.1.4",
+    "@cypress/webpack-preprocessor": "^6.0.4",
     "@ionic/core": "^8.8.0",
     "@testing-library/cypress": "^10.0.1",
     "@typescript-eslint/eslint-plugin": "^5.5.0",
     "@typescript-eslint/parser": "^5.5.0",
+    "babel-loader": "^10.1.1",
+    "babel-plugin-istanbul": "^7.0.1",
     "chalk": "^5.0.0",
-    "cypress": "^15.0.0",
+    "cypress": "^15.10.0",
     "eslint": "^8.4.0",
     "eslint-config-prettier": "^8.3.0",
     "eslint-plugin-cypress": "^2.12.1",
@@ -74,7 +91,8 @@
     "typedoc": "^0.28.0",
     "typedoc-plugin-missing-exports": "^4.0.0",
     "typescript": "^5.0.0",
-    "typescript-transform-paths": "^3.5.0"
+    "typescript-transform-paths": "^3.5.0",
+    "webpack": "^5.114.5"
   },
   "peerDependencies": {
     "@ionic/core": ">= 8.7.0",
